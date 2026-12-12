@@ -1,0 +1,35 @@
+# Zips quota-log (plugin.json at the archive root) and attaches it to a GitHub Release
+# named after the plugin version. Run it from the Actions tab (Run workflow).
+name: Release quota-log
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: python3 -m unittest discover -s quota-log/hooks -p 'test_*.py'
+
+      - name: Zip
+        run: |
+          cd quota-log
+          zip -r ../quota-log.zip . -x 'hooks/__pycache__/*'
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(jq -r .version quota-log/.claude-plugin/plugin.json)"
+          TAG="quota-log-v$V"
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "quota-log $V" \
+              --notes "In Claude Desktop open Customize > Plugins, upload quota-log.zip and start a new conversation."
+          fi
+          gh release upload "$TAG" quota-log.zip --clobber

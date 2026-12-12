@@ -1,0 +1,6 @@
+{
+  "name": "quota-log",
+  "version": "0.5.2",
+  "description": "Clawd pet + usage monitor: Clawd on the left, context weather, session and last-round tokens, cache hit rate, estimated cost on the right, and a per-round usage panel.",
+  "types": "./types/index.d.ts"
+}

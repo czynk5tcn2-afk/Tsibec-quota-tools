@@ -21,7 +21,14 @@ zsh uninstall.sh
 
 ## 2. 额度记录：看看用得有多快
 
-一个 Claude Code 插件，每轮对话结束后把 5 小时和每周的用量追加到一个 CSV 表格里：[Tsibec-claude-mods](https://github.com/czynk5tcn2-afk/Tsibec-claude-mods)。
+`quota-log/` 是一个 Claude Code 插件（原来放在 Tsibec-claude-mods）。输入框上方一条状态栏：左边是 Clawd 小宠物（改自 [Revono/clawd-pet](https://github.com/Revono/clawd-pet)，MIT），右边是上下文「天气」、本轮和整场的 token、缓存命中率和花费估算。`/quota-log` 打开逐轮用量面板，5 小时和每周额度的变化会追加到 `~/.claude/quota-log.csv`。
+
+安装：从 [Releases](https://github.com/czynk5tcn2-afk/Tsibec-quota-tools/releases/latest) 下载 `quota-log.zip`，在 Claude 桌面版打开 **Customize > Plugins** 上传，再开一个新对话。自己打包：
+
+```bash
+cd quota-log && zip -r ../quota-log.zip . -x 'hooks/__pycache__/*'
+python3 -m unittest discover -s quota-log/hooks -p 'test_*.py'   # 在仓库根目录跑测试
+```
 
 ## 3. 帮你盯额度的桌宠
 

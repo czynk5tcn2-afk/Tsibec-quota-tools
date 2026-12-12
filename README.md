@@ -21,7 +21,14 @@ It does not give you more usage, it only moves when the window resets. Each warm
 
 ## 2. Quota Log: see how fast you burn through it
 
-A Claude Code plugin that appends your 5-hour and weekly usage to a CSV after each turn: [Tsibec-claude-mods](https://github.com/czynk5tcn2-afk/Tsibec-claude-mods).
+`quota-log/` is a Claude Code plugin (it used to live in Tsibec-claude-mods). In the bar above the input box it shows the Clawd pet on the left (adapted from [Revono/clawd-pet](https://github.com/Revono/clawd-pet), MIT) and, on the right, context "weather", session and last-turn tokens, cache hit rate and an estimated cost. `/quota-log` opens a per-turn usage panel, and every change in your 5-hour and weekly usage is appended to `~/.claude/quota-log.csv`.
+
+Install: download `quota-log.zip` from [Releases](https://github.com/czynk5tcn2-afk/Tsibec-quota-tools/releases/latest), then in Claude Desktop open **Customize > Plugins**, upload it and start a new conversation. To build the zip yourself:
+
+```bash
+cd quota-log && zip -r ../quota-log.zip . -x 'hooks/__pycache__/*'
+python3 -m unittest discover -s quota-log/hooks -p 'test_*.py'   # tests, from the repo root
+```
 
 ## 3. A desk pet that watches it for you
 
