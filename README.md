@@ -1,8 +1,8 @@
 # Tsibec-quota-tools
 
-Small tools for living with 5-hour AI usage limits (Claude Code, Codex): start the window when it suits you, log how fast you burn through it, and keep an eye on it while you work.
+[中文](README.zh-CN.md)
 
-中文：管好你的 AI 额度。定时开 5 小时窗口，让重置落在干活中间；把额度记成表；桌宠帮你盯着。
+Small tools for living with 5-hour AI usage limits (Claude Code, Codex): start the window when it suits you, log how fast you burn through it, and keep an eye on it while you work.
 
 ## 1. Warmup: move the reset to the middle of your day
 
